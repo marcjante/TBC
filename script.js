@@ -22,6 +22,21 @@ try{
   useFirestore = false;
 }
 
+function reflectMode(){
+  const badge = document.getElementById('modeBadge');
+  const foot = document.getElementById('modeFootnote');
+  if(!badge || !foot) return;
+  if(useFirestore){
+    badge.textContent = '🟢 Compartit (Firebase)';
+    badge.className = 'shared';
+    foot.textContent = 'Dades compartides en temps real entre tots els dispositius connectats a aquest projecte.';
+  } else {
+    badge.textContent = '🔒 Local (aquest navegador)';
+    badge.className = 'local';
+    foot.textContent = "Dades desades només en aquest navegador (localStorage). Configura firebase-config.js per compartir-les entre dispositius — vegeu README.md.";
+  }
+}
+
 async function sGet(key){
   if(useFirestore){
     try{
@@ -513,6 +528,7 @@ if ('serviceWorker' in navigator) {
 }
 
 /* ---------------- init ---------------- */
+reflectMode();
 try{ renderChatView(); }
 catch(e){ console.error('Render inicial ha fallat:', e); }
 

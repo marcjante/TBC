@@ -35,6 +35,16 @@
     margin:0 0 4px;
     letter-spacing:-0.01em;
   }
+  .top-head{display:flex;align-items:center;gap:10px;flex-wrap:wrap;}
+  #modeBadge{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:11px;font-weight:600;
+    padding:3px 9px;border-radius:20px;
+    letter-spacing:.03em;white-space:nowrap;
+    background:var(--line);color:var(--ink-soft);
+  }
+  #modeBadge.shared{background:var(--sage-bg);color:var(--sage);}
+  #modeBadge.local{background:var(--amber-bg);color:var(--amber);}
   header.top p{margin:0;color:var(--ink-soft);font-size:13px;}
   nav.tabs{
     display:flex;

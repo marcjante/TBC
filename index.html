@@ -14,7 +14,10 @@
 <body>
 <div class="wrap">
   <header class="top">
-    <h1>Seguiment TBC · ITL</h1>
+    <div class="top-head">
+      <h1>Seguiment TBC · ITL</h1>
+      <span class="badge" id="modeBadge">···</span>
+    </div>
     <p>Consulta d'infermeria — triatge de missatges i programació de visites</p>
   </header>
   <nav class="tabs">
@@ -25,7 +28,7 @@
     <div id="viewChat"></div>
     <div id="viewPanel" style="display:none;"></div>
   </main>
-  <p class="footnote">Dades desades només en aquest navegador (localStorage). Vegeu el README per a les limitacions.</p>
+  <p class="footnote" id="modeFootnote">Comprovant mode de connexió…</p>
 </div>
 
 <!-- Firebase (opcional): si no configuras firebase-config.js, la app sigue
